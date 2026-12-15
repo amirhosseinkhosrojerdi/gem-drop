@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gem Drop: tap a gem to clear it and its same-coloured neighbours. Five turns, as many points as you can.">
+  <title>Gem Drop</title>
+  <link rel="icon" href="img/blue.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main class="game">
+    <h1>Gem Drop</h1>
+    <div class="bar">
+      <div id="sizes" class="segmented" role="group" aria-label="Board size">
+        <button type="button" data-size="6">6×6</button>
+        <button type="button" data-size="8" class="active">8×8</button>
+        <button type="button" data-size="10">10×10</button>
+      </div>
+      <button type="button" id="new-game" class="btn">New game</button>
+      <button type="button" id="sound" class="btn ghost" aria-pressed="true" aria-label="Sound on">🔊</button>
+    </div>
+    <div class="bar">
+      <div class="stat"><span>Score</span><b id="score">0</b></div>
+      <div class="stat"><span>Turns left</span><b id="turns">5</b></div>
+      <div class="stat"><span>Best</span><b id="best">0</b></div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div class="stage board-wrap">
+      <div id="board" class="board" role="group" aria-label="Gems"></div>
+      <div id="game-over" class="overlay" hidden>
+        <div>
+          <div class="emoji" aria-hidden="true">💎</div>
+          <h2>Game over</h2>
+          <p id="game-over-text"></p>
+          <button type="button" id="play-again" class="btn">Play again</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Tap a gem to clear it and its neighbours above, below, left and right of the same colour.
+      Clear 4 or more at once for a bonus turn.</p>
+  </main>
+  <noscript>Gem Drop needs JavaScript.</noscript>
+</body>
+</html>
